@@ -51,4 +51,16 @@ export class TreeStore<TExtra extends object = Record<string, unknown>> {
 
         return result
     }
+
+    getAllParents(id: TreeItemId): TreeItem<TExtra>[] {
+        const result: TreeItem<TExtra>[] = []
+        let current = this.itemsMap.get(id)
+
+        while (current) {
+            result.push(current)
+            current = current.parent === null ? undefined : this.itemsMap.get(current.parent)
+        }
+
+        return result
+    }
 }
