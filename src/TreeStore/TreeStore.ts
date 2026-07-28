@@ -34,4 +34,21 @@ export class TreeStore<TExtra extends object = Record<string, unknown>> {
     getChildren(id: TreeItemId): TreeItem<TExtra>[] {
         return this.childrenMap.get(id) ?? []
     }
+
+    getAllChildren(id: TreeItemId): TreeItem<TExtra>[] {
+        const result: TreeItem<TExtra>[] = []
+        const stack = [...this.getChildren(id)]
+
+        while (stack.length > 0) {
+            const node = stack.pop()!
+            result.push(node)
+
+            const nested = this.childrenMap.get(node.id)
+            if (nested) {
+                stack.push(...[...nested].reverse())
+            }
+        }
+
+        return result
+    }
 }
