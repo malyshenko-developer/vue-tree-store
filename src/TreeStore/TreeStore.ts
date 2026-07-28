@@ -7,5 +7,19 @@ export class TreeStore<TExtra extends object = Record<string, unknown>> {
     constructor(items: TreeItem<TExtra>[]) {
         this.itemsMap = new Map()
         this.childrenMap = new Map()
+
+        for (const item of items) {
+            this.itemsMap.set(item.id, item)
+            this.linkToParent(item)
+        }
+    }
+
+    private linkToParent(item: TreeItem<TExtra>): void {
+        const siblings = this.childrenMap.get(item.parent)
+        if (siblings) {
+            siblings.push(item)
+        } else {
+            this.childrenMap.set(item.parent, [item])
+        }
     }
 }
