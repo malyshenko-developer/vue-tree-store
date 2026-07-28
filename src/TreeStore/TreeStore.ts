@@ -45,7 +45,7 @@ export class TreeStore<TExtra extends object = Record<string, unknown>> {
 
     getAllChildren(id: TreeItemId): TreeItem<TExtra>[] {
         const result: TreeItem<TExtra>[] = []
-        const stack = [...this.getChildren(id)]
+        const stack = [...this.getChildren(id)].reverse()
 
         while (stack.length > 0) {
             const node = stack.pop()!
