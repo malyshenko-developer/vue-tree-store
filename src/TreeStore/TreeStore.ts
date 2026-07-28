@@ -63,4 +63,9 @@ export class TreeStore<TExtra extends object = Record<string, unknown>> {
 
         return result
     }
+
+    addItem(item: TreeItem<TExtra>): void {
+        this.itemsMap.set(item.id, item)
+        this.linkToParent(item)
+    }
 }
