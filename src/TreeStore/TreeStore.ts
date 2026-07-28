@@ -89,4 +89,22 @@ export class TreeStore<TExtra extends object = Record<string, unknown>> {
             this.childrenMap.delete(node.id)
         }
     }
+
+    updateItem(item: TreeItem<TExtra>): void {
+        const existing = this.itemsMap.get(item.id)
+        if (!existing) return
+
+        if (existing.parent !== item.parent) {
+            this.unlinkFromParent(existing)
+            this.linkToParent(item)
+        } else {
+            const siblings = this.childrenMap.get(item.parent)
+            if (siblings) {
+                const index = siblings.findIndex((sibling) => sibling.id === item.id)
+                if (index !== -1) siblings[index] = item
+            }
+        }
+
+        this.itemsMap.set(item.id, item)
+    }
 }
