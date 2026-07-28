@@ -22,4 +22,16 @@ export class TreeStore<TExtra extends object = Record<string, unknown>> {
             this.childrenMap.set(item.parent, [item])
         }
     }
+
+    getAll(): TreeItem<TExtra>[] {
+        return Array.from(this.itemsMap.values())
+    }
+
+    getItem(id: TreeItemId): TreeItem<TExtra> | undefined {
+        return this.itemsMap.get(id)
+    }
+
+    getChildren(id: TreeItemId): TreeItem<TExtra>[] {
+        return this.childrenMap.get(id) ?? []
+    }
 }
