@@ -23,6 +23,14 @@ export class TreeStore<TExtra extends object = Record<string, unknown>> {
         }
     }
 
+    private unlinkFromParent(item: TreeItem<TExtra>): void {
+        const siblings = this.childrenMap.get(item.parent)
+        if (!siblings) return
+
+        const index = siblings.indexOf(item)
+        if (index !== -1) siblings.splice(index, 1)
+    }
+
     getAll(): TreeItem<TExtra>[] {
         return Array.from(this.itemsMap.values())
     }
@@ -67,5 +75,18 @@ export class TreeStore<TExtra extends object = Record<string, unknown>> {
     addItem(item: TreeItem<TExtra>): void {
         this.itemsMap.set(item.id, item)
         this.linkToParent(item)
+    }
+
+    removeItem(id: TreeItemId): void {
+        const item = this.itemsMap.get(id)
+        if (!item) return
+
+        const subtree = this.getAllChildren(id)
+        this.unlinkFromParent(item)
+
+        for (const node of [item, ...subtree]) {
+            this.itemsMap.delete(node.id)
+            this.childrenMap.delete(node.id)
+        }
     }
 }
