@@ -5,10 +5,23 @@
 
 body {
     margin: 0;
+    background-color: dimgray;
 }
 
 #app {
     max-width: 1200px;
     margin: 0 auto;
     padding: 24px;
+}
+
+.tree-grid-bold {
+    font-weight: 600 !important;
+}
+
+.ag-cell-last-left-pinned {
+    border-right: none !important;
+}
+
+.ag-header-cell-last-left-pinned {
+    border-right: none !important;
 }

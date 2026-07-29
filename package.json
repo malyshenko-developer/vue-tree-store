@@ -15,6 +15,9 @@
     "format": "prettier --write ."
   },
   "dependencies": {
+    "ag-grid-community": "^36.0.2",
+    "ag-grid-enterprise": "^36.0.2",
+    "ag-grid-vue3": "^36.0.2",
     "vue": "^3.5.39"
   },
   "devDependencies": {
